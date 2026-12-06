@@ -246,7 +246,7 @@
     <a href="#top" class="brand"><span class="mark" aria-hidden="true"></span><span id="brandTitle">UTS Human Augmentation Lab</span></a>
     <button class="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
     <div class="nav-links" id="navlinks">
-      <a href="#focus">Research</a><a href="#projects">Projects</a><a href="#grants">Grants</a>
+      <a href="#focus">Research</a><a href="#projects">Projects</a>
       <a href="#themes">Themes</a><a href="#facilities">Facilities</a><a href="#people">People</a><a href="#contact">Contact</a>
       <a href="#join" class="nav-cta">Join the lab</a>
     </div>
@@ -324,12 +324,15 @@
   </div>
 </section>
 
+<!-- GRANTS SECTION DISABLED — remove the comment markers around this block to re-enable.
 <section class="sec" id="grants">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Funding</span><h2 id="grantTitle"></h2><p id="grantIntro"></p></div>
     <div class="grant-list" id="grantList"></div>
   </div>
 </section>
+-->
+<!-- id-grants-placeholder -->
 
 <section class="sec sec-alt" id="facilities">
   <div class="wrap">
@@ -346,7 +349,7 @@
     <h3 class="sub-h" style="margin-top:var(--s6)">Students</h3>
     <div class="people-grid" id="studentsGrid"></div>
     <div class="people-note">
-      <p><strong>Photos coming soon.</strong> Add an official headshot for each member via the <code>photo</code> field in content.json; initials show until then.</p>
+      <p><strong>Join our team.</strong> We welcome prospective PhD students, research collaborators and industry partners interested in non-invasive BCI and human augmentation.</p>
       <a href="#join" class="btn btn-ghost">See open positions</a>
     </div>
   </div>
@@ -402,7 +405,7 @@
       </div>
       <div><h4>Explore</h4><ul>
         <li><a href="#focus">Research</a></li><li><a href="#projects">Projects</a></li>
-        <li><a href="#themes">Themes</a></li><li><a href="#grants">Grants</a></li><li><a href="#facilities">Facilities</a></li><li><a href="#people">People</a></li><li><a href="#contact">Contact</a></li>
+        <li><a href="#themes">Themes</a></li><li><a href="#facilities">Facilities</a></li><li><a href="#people">People</a></li><li><a href="#contact">Contact</a></li>
       </ul></div>
       <div><h4>Connect</h4><ul id="footLinks"></ul></div>
     </div>
@@ -985,10 +988,12 @@ loadContent().then(C=>{
     b.setAttribute('aria-pressed','true');renderProjects(b.dataset.f);
   }));
 
-  grantTitle.textContent=C.grants.title; grantIntro.textContent=C.grants.intro;
-  grantList.innerHTML=C.grants.items.map(g=>{
-    return '<div class="grant"><div class="agency">'+esc(g.agency)+'</div><div class="title">'+esc(g.title)+'</div><div class="yr">'+esc(g.year||'')+'</div></div>';
-  }).join('');
+  if(document.getElementById('grantList')){
+    grantTitle.textContent=C.grants.title; grantIntro.textContent=C.grants.intro;
+    grantList.innerHTML=C.grants.items.map(g=>{
+      return '<div class="grant"><div class="agency">'+esc(g.agency)+'</div><div class="title">'+esc(g.title)+'</div><div class="yr">'+esc(g.year||'')+'</div></div>';
+    }).join('');
+  }
 
   facTitle.textContent=C.facilities.title; facIntro.textContent=C.facilities.intro;
   facGrid.innerHTML=C.facilities.items.map(f=>{

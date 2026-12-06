@@ -1,0 +1,504 @@
+{
+  "site": {
+    "title": "UTS Human Augmentation Lab",
+    "fullName": "Human Augmentation Lab",
+    "institution": "University of Technology Sydney",
+    "location": "UTS Tech Lab",
+    "address": "UTS Tech Lab, 32/34 Lord St, Botany NSW 2019",
+    "email": "avinash.singh@uts.edu.au",
+    "links": {
+      "scholar": {
+        "url": "https://scholar.google.com/citations?user=TySBNG8AAAAJ&hl",
+        "enabled": true
+      },
+      "linkedin": {
+        "url": "https://linkedin.com/in/avinashks",
+        "enabled": true
+      },
+      "github": {
+        "url": "https://github.com/thinknew",
+        "enabled": true
+      },
+      "profile": {
+        "url": "https://profiles.uts.edu.au/Avinash.Singh",
+        "enabled": true
+      }
+    }
+  },
+  "hero": {
+    "kicker": "",
+    "headline": "Brain, technology and augmentation.",
+    "lead": "We study how the brain senses, decides and acts — then turn that understanding into adaptive neurotechnology people can actually use.",
+    "primaryCta": "Explore our research",
+    "secondaryCta": "Work with us"
+  },
+  "stats": [
+    {
+      "n": "8",
+      "k": "Chief Investigators"
+    },
+    {
+      "n": "6",
+      "k": "Competitive grants"
+    },
+    {
+      "n": "1000+",
+      "k": "People reached"
+    },
+    {
+      "n": "3",
+      "k": "Policy & ethics bodies"
+    }
+  ],
+  "focus": {
+    "title": "Three key research directions",
+    "intro": "Our work closes the loop between the brain and technology.",
+    "pillars": [
+      {
+        "key": "decode",
+        "label": "Decode & adapt",
+        "accent": "#2547E8",
+        "body": "Understanding natural cognition of perception, cognitive states, spatial navigation and learning, and developing brain-computer interfaces.",
+        "items": [
+          "Passive brain-computer interface",
+          "Neuroadaptive systems",
+          "Computational models"
+        ]
+      },
+      {
+        "key": "augment",
+        "label": "Augment cognition",
+        "accent": "#00B39F",
+        "body": "Closing the loop to enhance performance and decision-making, and to support conditions such as cognitive decline.",
+        "items": [
+          "Cognitive augmentation",
+          "Human–agent teaming",
+          "Neuroadaptive gaming"
+        ]
+      },
+      {
+        "key": "extend",
+        "label": "Extend the senses",
+        "accent": "#7B4DFF",
+        "body": "Giving the brain new ways to perceive and act through spatial sound, additional sensory input and biohybrid neural interfaces.",
+        "items": [
+          "Sensory augmentation",
+          "Spatial computing & MR",
+          "Biohybrid interfaces"
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "title": "Projects & translation",
+    "intro": "From closed-loop BCI in the lab to devices in people's hands.",
+    "items": [
+      {
+        "title": "MINDTAP",
+        "status": "translation",
+        "accent": "#7B4DFF",
+        "thumb": "BCI · Vision Pro",
+        "desc": "A wearable BCI device that lets people with motor impairment control Apple Vision Pro, including spatial typing.",
+        "tags": [
+          "Extend",
+          "Apple",
+          "Spatial BCI"
+        ]
+      },
+      {
+        "title": "Sensory Augmentation for Mobility",
+        "status": "ongoing",
+        "accent": "#0F766E",
+        "thumb": "Spatial sound",
+        "desc": "Multimodal auditory sensory augmentation (MASA-DEC) for blind and low-vision mobility: smart glasses with machine vision render the environment as non-verbal spatial sound, with gesture control and EEG/fMRI evaluation of workload and spatial learning.",
+        "tags": [
+          "Extend",
+          "Sensory",
+          "Spatial audio",
+          "NHMRC"
+        ]
+      },
+      {
+        "title": "Accessible Navigation",
+        "status": "ongoing",
+        "accent": "#00B39F",
+        "thumb": "Spatial sound",
+        "desc": "Auditory and neural interfaces that turn spatial sound into guidance for blind and low-vision navigation.",
+        "tags": [
+          "Extend",
+          "Sensory",
+          "EEG"
+        ]
+      },
+      {
+        "title": "Dream Machine",
+        "status": "ongoing",
+        "accent": "#2547E8",
+        "thumb": "Neural decode",
+        "desc": "Decoding and reconstructing visual imagery from brain signals.",
+        "tags": [
+          "Decode",
+          "fMRI",
+          "Generative"
+        ]
+      },
+      {
+        "title": "Autism Screening",
+        "status": "ongoing",
+        "accent": "#2547E8",
+        "thumb": "Gamified task",
+        "desc": "Automated screening of autism spectrum disorder through a gamified cognitive task. CHI 2026.",
+        "tags": [
+          "Decode",
+          "Cognition",
+          "Screening"
+        ]
+      },
+      {
+        "title": "Neurodata Protection",
+        "status": "ongoing",
+        "accent": "#7B4DFF",
+        "thumb": "Policy & law",
+        "desc": "A soft-law framework for protecting sensitive neural data in Australia, with UNICEF and policy bodies.",
+        "tags": [
+          "Policy",
+          "Ethics",
+          "Neurodata"
+        ]
+      },
+      {
+        "title": "Human–Agent Teaming",
+        "status": "ongoing",
+        "accent": "#00B39F",
+        "thumb": "Human-AI",
+        "desc": "How humans and AI agents align and collaborate under shared cognitive load.",
+        "tags": [
+          "Augment",
+          "Human-AI",
+          "Teaming"
+        ]
+      },
+      {
+        "title": "Mixed Reality Cognition",
+        "status": "done",
+        "accent": "#7B4DFF",
+        "thumb": "MR + EEG",
+        "desc": "32-channel EEG in mixed reality with hand tracking to study spatial cognition.",
+        "tags": [
+          "Extend",
+          "MR",
+          "Spatial"
+        ]
+      }
+    ]
+  },
+  "grants": {
+    "title": "Grants & support",
+    "intro": "Competitive national and university funding supporting the lab's research.",
+    "items": [
+      {
+        "agency": "Australian Research Council",
+        "scheme": "",
+        "title": "Extra Robotic Limb and Eye to Augment Human Capability Beyond Natural Limit",
+        "year": "2026",
+        "state": ""
+      },
+      {
+        "agency": "Australian Research Council",
+        "scheme": "",
+        "title": "Neuro-AI for Personalised Image Generation",
+        "year": "2025",
+        "state": ""
+      },
+      {
+        "agency": "UTS ECR Research Capabilities Development Initiative",
+        "scheme": "",
+        "title": "Ethics, Excellence, and Innovation: Pathways to Leadership in Brain-Computer Interface Research",
+        "year": "2024",
+        "state": ""
+      },
+      {
+        "agency": "UTS Collaboration",
+        "scheme": "",
+        "title": "Who uses your personal data and how? Building public awareness of data broking with direct implications for privacy by design and law reform",
+        "year": "2024",
+        "state": ""
+      },
+      {
+        "agency": "UTS BlueSky",
+        "scheme": "",
+        "title": "Improving Interpersonal Engagement in Psychological Therapy with Accessible Real-time Cognitive Conflict Monitoring",
+        "year": "2023",
+        "state": ""
+      },
+      {
+        "agency": "National Health and Medical Research Council",
+        "scheme": "",
+        "title": "Fluent Mobility for the Blind Individual Using Multimodal Auditory Sensory Augmentation",
+        "year": "2023",
+        "state": ""
+      }
+    ]
+  },
+  "facilities": {
+    "title": "Facilities",
+    "intro": "A cross-institutional research capability at UTS Tech Lab for mobile brain–body imaging, spatial computing and neurotechnology prototyping.",
+    "items": [
+      {
+        "name": "Motion Capture System",
+        "desc": "Full-body optical mocap for movement, gait and mobile brain–body imaging (MoBI) studies.",
+        "image": "",
+        "shows": "OptiTrack optical motion capture"
+      },
+      {
+        "name": "Multiple EEG Systems",
+        "desc": "Several EEG platforms, including systems well suited to MoBI research in natural, moving conditions.",
+        "image": "",
+        "shows": "ANT Neuro EEG"
+      },
+      {
+        "name": "High-Performance Computing",
+        "desc": "On-hand compute for large-scale neural data analysis and model training.",
+        "image": ""
+      },
+      {
+        "name": "Spatial Computing",
+        "desc": "A range of AR/VR/MR headsets, including 8x Apple Vision Pro, for immersive and spatial computing research.",
+        "image": "",
+        "shows": "Apple Vision Pro"
+      },
+      {
+        "name": "TMS",
+        "desc": "Closed-loop EEG-transcranial magnetic stimulation for probing and modulating brain function.",
+        "image": "",
+        "shows": "TMS system"
+      },
+      {
+        "name": "fMRI Access",
+        "desc": "External access to functional MRI for high-resolution imaging studies.",
+        "image": "",
+        "shows": "Westmead fMRI facility"
+      },
+      {
+        "name": "Neuromorphic Chips",
+        "desc": "Brain-inspired computing hardware for efficient, low-power neural processing.",
+        "image": ""
+      },
+      {
+        "name": "Prototyping",
+        "desc": "Hardware and device prototyping to move from concept to working neurotech.",
+        "image": ""
+      }
+    ]
+  },
+  "partners": [
+    "UTS",
+    "University of Sydney",
+    "Thales Australia",
+    "Google",
+    "IEEE Brain",
+    "UNICEF",
+    "Positive Prime",
+    "Defence Innovation Network",
+    "Centre for Neurotechnology & Law (ANZ)"
+  ],
+  "academics": [
+    {
+      "name": "Dr Avinash Singh",
+      "role": "Director",
+      "focus": "BCI · neuroadaptive systems · human augmentation",
+      "type": "Lead"
+    },
+    {
+      "name": "Academic Member",
+      "role": "Senior Researcher",
+      "focus": "Computational neuroscience",
+      "type": "Staff"
+    },
+    {
+      "name": "Academic Member",
+      "role": "Researcher",
+      "focus": "Sensor augmentation",
+      "type": "Staff"
+    },
+    {
+      "name": "Academic Member",
+      "role": "Researcher",
+      "focus": "Mixed reality & spatial cognition",
+      "type": "Staff"
+    }
+  ],
+  "students": [
+    {
+      "name": "Antonio Perez",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Yangyulin Ai",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Quang Nhan Duong",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Shreelekha B Sangapur",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Arnab Halder",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Atakan Turk",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Shurui Zhu",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Yu Zhang",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Yihao Dong",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Open Position",
+      "role": "Fully-funded PhD",
+      "focus": "Apply now — BCI & AI-driven neuroscience",
+      "type": "Open",
+      "photo": ""
+    }
+  ],
+  "join": {
+    "title": "Build the future of human augmentation with us.",
+    "body": "We support fully-funded PhD positions and welcome research collaborators, clinical partners and industry engagement in non-invasive BCI."
+  },
+  "chiefInvestigators": [
+    {
+      "name": "Dr Avinash Singh",
+      "role": "Director · Chief Investigator",
+      "focus": "BCI · neuroadaptive systems · human augmentation",
+      "type": "CI",
+      "photo": "people/avinash-singh.png"
+    },
+    {
+      "name": "Dr Howe Zhu",
+      "role": "Co-Director · Chief Investigator",
+      "focus": "Wearable neurotech · sensory augmentation",
+      "type": "CI",
+      "photo": "people/howe-zhu.png"
+    },
+    {
+      "name": "A/Prof Craig Jin",
+      "role": "Chief Investigator",
+      "focus": "Spatial audio · auditory neuroscience (USyd)",
+      "type": "CI",
+      "photo": "people/craig-jin.png"
+    },
+    {
+      "name": "Dr Vincent Nguyen",
+      "role": "Chief Investigator",
+      "focus": "Neurotechnology · signal processing",
+      "type": "CI",
+      "photo": "people/vincent-nguyen.png"
+    },
+    {
+      "name": "Prof Chin-Teng Lin",
+      "role": "Chief Investigator",
+      "focus": "Brain–computer interface · computational intelligence",
+      "type": "CI",
+      "photo": "people/chin-teng-lin.png"
+    },
+    {
+      "name": "Prof David Alais",
+      "role": "Chief Investigator",
+      "focus": "Perception · multisensory integration (USyd)",
+      "type": "CI",
+      "photo": ""
+    },
+    {
+      "name": "Dr Anusha Withana",
+      "role": "Chief Investigator",
+      "focus": "Human–computer interaction · wearables (USyd)",
+      "type": "CI",
+      "photo": ""
+    },
+    {
+      "name": "A/Prof Thomas Carlson",
+      "role": "Chief Investigator",
+      "focus": "Cognitive neuroscience · neural decoding (USyd)",
+      "type": "CI",
+      "photo": ""
+    }
+  ],
+  "themes": {
+    "title": "Research themes",
+    "intro": "The questions that cut across our projects.",
+    "items": [
+      {
+        "name": "Embodied XR Interaction",
+        "desc": "Interaction techniques for virtual and augmented reality that account for body movement, posture, spatial context and task demands — including retargeting, body-anchored interfaces and performance-aware interaction design."
+      },
+      {
+        "name": "Haptics & Multisensory Feedback",
+        "desc": "Self-haptics, wearable feedback and multisensory cues to support learning, confidence and task performance in immersive and non-immersive systems."
+      },
+      {
+        "name": "Assistive & Accessible Augmentation",
+        "desc": "Augmentation technologies that support diverse abilities, with a focus on blindness and low vision, mobility and accessibility-first interaction design, evaluated with stakeholders in realistic contexts."
+      },
+      {
+        "name": "Sensing & Human-State Modelling",
+        "desc": "Sensing pipelines — motion, gaze, biosignals and contextual sensing — integrated to support adaptive and responsive interaction."
+      },
+      {
+        "name": "Human–AI Collaboration",
+        "desc": "How AI systems can augment human capability while remaining transparent, verifiable and accountable, focusing on uncertainty communication, human control and trust calibration."
+      },
+      {
+        "name": "Responsible Augmentation",
+        "desc": "The ethical, social and safety implications of augmentation — privacy, labour impacts and misuse — translated into design guidance."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact us",
+    "intro": "Questions, collaborations, student enquiries — send us a message.",
+    "email": "avinash.singh@uts.edu.au",
+    "formspreeId": "",
+    "labName": "UTS Tech Lab",
+    "address": "UTS Tech Lab, 32/34 Lord St, Botany NSW 2019",
+    "mapQuery": "UTS Tech Lab, 32-34 Lord St, Botany NSW 2019"
+  }
+}

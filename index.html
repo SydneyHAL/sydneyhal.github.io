@@ -1,16 +1,1041 @@
----
-layout: home
-author_profile: false
-title: Sydney Human Augmentation Lab
-excerpt: >
-  The Human Augmentation Lab (HAL) designs and evaluates technologies
-  that extend human perception, action, and capability through rigorous,
-  human-centred research.
----
-The HAL is a research lab based at the University of Technology Sydney, focused on
-the design, evaluation, and deployment of human augmentation technologies.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UTS Human Augmentation Lab</title>
+<meta name="description" content="UTS Human Augmentation Lab — non-invasive brain–computer interfaces, sensory augmentation and computational neuroscience at UTS Tech Lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== THEME TOKENS (swapped per version) ===== */
+  :root{
+    --bg: #FFFFFF;            /* 60% dominant: page background */
+    --surface: #F1F5F9;  /* 30% secondary: cards, nav, footer, alt sections */
+    --primary: #142D4E;  /* strong structural colour: headings / dark panels */
+    --accent: #1D4FD7;    /* 10%: buttons, links, highlights */
+    --text: #334155;        /* body text */
+    --heading: #142D4E;  /* heading text colour */
+    --on-accent: #FFFFFF;/* text on accent buttons */
+    --on-primary: #FFFFFF;/* text on primary panels */
+    --muted: #51607A;      /* secondary text */
+    --line: #D9E0EC;        /* hairline borders */
+    --hero-bg: #142D4E;   /* hero scope panel bg */
+    --hero-ink: #EAF0FA; /* hero scope text */
+    --focus-ring: #1D4FD7;
 
-Our work spans extended reality, haptics, sensing, and assistive systems, with an
-emphasis on real-world use, embodied interaction, and responsible innovation.
-We collaborate closely with industry, clinicians, and community partners to ensure
-that augmentation technologies are effective, interpretable, and aligned with human needs.
+    /* 8-point spacing scale */
+    --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:40px; --s6:48px; --s8:64px; --s10:80px; --s12:96px;
+    --maxw:1200px; --radius:8px; --radius-sm:4px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4{color:var(--heading);line-height:1.15;letter-spacing:-0.01em;font-weight:600}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--s4)}
+  p{max-width:72ch}
+
+  /* Visible focus for keyboard users (WCAG 2.4.7 / 2.4.11) */
+  a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+    outline:3px solid var(--focus-ring);outline-offset:2px;border-radius:var(--radius-sm)}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--on-accent);padding:var(--s1) var(--s2);border-radius:0 0 var(--radius) 0;z-index:200}
+  .skip:focus{left:0}
+
+  /* ===== NAV (flat, predictable) ===== */
+  nav{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;min-height:64px;max-width:var(--maxw);margin:0 auto;padding:0 var(--s4);gap:var(--s3)}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;color:var(--heading)}
+  .brand:hover{text-decoration:none}
+  .brand .mark{width:12px;height:12px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+  .nav-links{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap}
+  .nav-links a{font-size:15px;color:var(--text);font-weight:500}
+  .nav-links a:hover{color:var(--accent);text-decoration:none}
+  .nav-cta{background:var(--accent);color:var(--on-accent) !important;padding:9px 18px;border-radius:var(--radius);font-weight:600}
+  .nav-cta:hover{text-decoration:none;filter:brightness(0.94)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:0;padding:8px}
+  .burger span{width:24px;height:2px;background:var(--heading);border-radius:2px;display:block}
+
+  /* ===== HERO ===== */
+  .hero{padding:var(--s12) 0}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:var(--s8);align-items:center}
+  .hero h1{font-size:48px;margin-bottom:var(--s3);max-width:16ch}
+  .hero .lead{font-size:19px;color:var(--muted);max-width:52ch;margin-bottom:var(--s5)}
+  .hero-actions{display:flex;gap:var(--s2);flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 24px;border-radius:var(--radius);font-weight:600;font-size:16px;cursor:pointer;border:1px solid transparent;font-family:inherit}
+  .btn:hover{text-decoration:none}
+  .btn-primary{background:var(--accent);color:var(--on-accent)}
+  .btn-primary:hover{filter:brightness(0.94)}
+  .btn-ghost{background:transparent;color:var(--heading);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* EEG scope */
+  .scope{background:var(--hero-bg);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);overflow:hidden}
+  .scope-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s2)}
+  .scope-head .lbl{color:var(--hero-ink);font-size:13px;font-weight:600;opacity:.85}
+  .scope-head .chs{display:flex;gap:14px}
+  .scope-head .chs span{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--hero-ink);opacity:.7}
+  .scope-head .chs i{width:8px;height:8px;border-radius:50%}
+  .scope svg{display:block;width:100%;height:200px}
+  .scope-foot{display:flex;justify-content:space-between;margin-top:var(--s2);font-size:11px;color:var(--hero-ink);opacity:.55}
+
+  /* ===== STATS ===== */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+  .stats-in{display:grid;grid-template-columns:repeat(4,1fr);max-width:var(--maxw);margin:0 auto}
+  .stat{padding:var(--s4);border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat .n{font-size:36px;font-weight:700;color:var(--heading)}
+  .stat .k{font-size:14px;color:var(--muted);margin-top:4px}
+
+  /* ===== SECTIONS ===== */
+  .sec{padding:var(--s12) 0}
+  .sec-alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:65ch;margin-bottom:var(--s8)}
+  .eyebrow{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:var(--s2);display:block}
+  .sec h2{font-size:32px;margin-bottom:var(--s2)}
+  .sec-head p{font-size:18px;color:var(--muted)}
+  .sub-h{font-size:20px;font-weight:600;color:var(--heading);margin-bottom:var(--s3)}
+
+  /* ===== PILLARS ===== */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+  .pillar{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4)}
+  .sec-alt .pillar{background:var(--bg)}
+  .pillar .bar{width:40px;height:4px;border-radius:2px;margin-bottom:var(--s3)}
+  .pillar h3{font-size:21px;margin-bottom:var(--s1)}
+  .pillar p{font-size:15px;color:var(--muted);margin-bottom:var(--s3)}
+  .pillar ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .pillar li{font-size:14px;color:var(--text);padding-left:18px;position:relative}
+  .pillar li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+  /* ===== PROJECTS ===== */
+  .proj-tabs{display:flex;gap:8px;margin-bottom:var(--s5);flex-wrap:wrap}
+  .proj-tab{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:9px 18px;font-size:15px;font-weight:500;cursor:pointer;color:var(--text);font-family:inherit}
+  .proj-tab[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .sec-alt .card{background:var(--bg)}
+  .card .thumb{height:8px;background:var(--accent)}
+  .card .body{padding:var(--s3);flex:1;display:flex;flex-direction:column}
+  .card .status{font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:7px;margin-bottom:var(--s1);color:var(--muted)}
+  .card .status i{width:7px;height:7px;border-radius:50%}
+  .card h3{font-size:19px;margin-bottom:8px}
+  .card p{font-size:15px;color:var(--muted);flex:1}
+  .card .meta{margin-top:var(--s2);padding-top:var(--s2);border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:12px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:3px 9px;font-weight:500}
+  .sec-alt .chip{background:var(--bg)}
+
+  /* ===== GRANTS ===== */
+  .grant-list{border-top:1px solid var(--line)}
+  .grant{display:grid;grid-template-columns:minmax(180px,1fr) 2fr auto;gap:var(--s4);align-items:baseline;padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+  .grant .agency{font-weight:600;color:var(--heading);font-size:16px}
+  .grant .agency small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:2px}
+  .grant .title{font-size:16px;color:var(--text)}
+  .grant .yr{font-size:14px;color:var(--accent);font-weight:600;white-space:nowrap}
+
+  /* ===== FACILITIES ===== */
+  .fac-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+  .fac{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3)}
+  .fac .ic{width:32px;height:32px;margin-bottom:var(--s2);display:block;color:var(--accent)}
+  .fac h3{font-size:16px;margin-bottom:6px}
+  .fac p{font-size:14px;color:var(--muted)}
+
+  /* ===== PEOPLE ===== */
+  .people-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+  .person{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);text-align:left}
+  .sec-alt .person{background:var(--bg)}
+  .person .avatar{aspect-ratio:1;border-radius:var(--radius-sm);overflow:hidden;margin-bottom:var(--s2);background:var(--surface);display:flex;align-items:center;justify-content:center;position:relative}
+  .person .avatar img{width:100%;height:100%;object-fit:cover}
+  .person .avatar .init{font-size:28px;font-weight:700;color:var(--muted)}
+  .person h3{font-size:16px;margin-bottom:2px}
+  .person .p-role{font-size:13px;color:var(--accent);font-weight:600}
+  .person .p-focus{font-size:13px;color:var(--muted);margin-top:6px}
+  .people-note{margin-top:var(--s5);padding:var(--s3);border:1px dashed var(--line);border-radius:var(--radius);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+  .people-note p{font-size:15px;color:var(--muted);margin:0}
+
+  /* ===== PARTNERS ===== */
+  .partner-row{display:flex;flex-wrap:wrap;gap:12px}
+  .partner{border:1px solid var(--line);border-radius:var(--radius);padding:12px 20px;font-weight:600;font-size:15px;color:var(--text);background:var(--bg)}
+
+  /* ===== JOIN ===== */
+  .join-box{background:var(--primary);color:var(--on-primary);border-radius:var(--radius);padding:var(--s10) var(--s8)}
+  .join-box h2{color:var(--on-primary);font-size:32px;max-width:18ch;margin-bottom:var(--s2)}
+  .join-box p{color:var(--on-primary);opacity:.85;max-width:50ch;margin-bottom:var(--s4);font-size:18px}
+  .join-box .btn-primary{background:var(--accent);color:var(--on-accent)}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--surface);border-top:1px solid var(--line);padding:var(--s8) 0 var(--s5)}
+  .foot-in{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:var(--s5)}
+  .foot-brand{display:flex;align-items:center;gap:12px;color:var(--heading);font-weight:700;font-size:17px;margin-bottom:12px}
+  .foot-brand .mark{width:12px;height:12px;border-radius:50%;background:var(--accent)}
+  footer p{font-size:14px;color:var(--muted);max-width:40ch}
+  footer h4{color:var(--heading);font-size:13px;margin-bottom:var(--s2);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  footer ul a{font-size:14px;color:var(--text)}
+  footer ul a:hover{color:var(--accent)}
+  .foot-bottom{border-top:1px solid var(--line);margin-top:var(--s5);padding-top:var(--s3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+
+
+  .scope-head .lbl{display:flex;align-items:center;gap:7px}
+  .scope-head .lbl svg{width:15px;height:15px}
+  .scope-loop{display:flex;align-items:center;justify-content:center;gap:0;margin-top:var(--s2);padding-top:var(--s2);border-top:1px solid rgba(127,127,127,.18)}
+  .scope-loop .node{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--hero-ink);opacity:.8;flex:0 0 auto}
+  .scope-loop .node svg{width:22px;height:22px}
+  .scope-loop .node span{font-size:9.5px;letter-spacing:.02em;opacity:.85}
+  .scope-loop .arrow{color:var(--hero-ink);opacity:.4;flex:1;height:1px;background:currentColor;position:relative;margin:0 6px;min-width:10px;margin-bottom:14px}
+  .scope-loop .arrow::after{content:"";position:absolute;right:-1px;top:-2px;border-left:4px solid currentColor;border-top:2.5px solid transparent;border-bottom:2.5px solid transparent}
+  .fac .fac-img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius-sm);margin-bottom:var(--s2);border:1px solid var(--line);display:block}
+
+
+  /* themes */
+  .themes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+  .theme-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4);border-top:3px solid var(--accent)}
+  .sec-alt .theme-card{background:var(--bg)}
+  .theme-card h3{font-size:18px;margin-bottom:8px}
+  .theme-card p{font-size:14px;color:var(--muted)}
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s6);align-items:start}
+  .contact-form{display:flex;flex-direction:column;gap:var(--s2)}
+  .contact-form label{font-size:13px;font-weight:600;color:var(--heading);margin-bottom:4px;display:block}
+  .contact-form input,.contact-form textarea{width:100%;font-family:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--text)}
+  .sec-alt .contact-form input,.sec-alt .contact-form textarea{background:var(--bg)}
+  .contact-form textarea{min-height:130px;resize:vertical}
+  .contact-form .btn-primary{align-self:flex-start;margin-top:var(--s1);border:0}
+  .contact-note{font-size:13px;color:var(--muted);margin-top:4px}
+  .contact-info{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4)}
+  .sec-alt .contact-info{background:var(--bg)}
+  .contact-info h3{font-size:16px;margin-bottom:6px}
+  .contact-info .row{display:flex;gap:10px;align-items:flex-start;margin-top:var(--s3)}
+  .contact-info .row svg{width:18px;height:18px;color:var(--accent);flex:0 0 auto;margin-top:2px}
+  .contact-info .row div{font-size:14px;color:var(--text)}
+  .contact-info .row a{color:var(--accent)}
+  .contact-map{margin-top:var(--s3);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .contact-map iframe{display:block;width:100%;height:200px;border:0;filter:saturate(.9)}
+  @media(max-width:900px){.themes-grid{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr;gap:var(--s4)}}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:var(--s5)}
+    .hero h1{font-size:32px}
+    .stats-in{grid-template-columns:repeat(2,1fr)} .stat:nth-child(2){border-right:none}
+    .pillars{grid-template-columns:1fr}
+    .proj-grid{grid-template-columns:1fr 1fr}
+    .fac-grid{grid-template-columns:1fr 1fr}
+    .people-grid{grid-template-columns:1fr 1fr}
+    .foot-in{grid-template-columns:1fr 1fr}
+    .grant{grid-template-columns:1fr;gap:6px}
+    .sec{padding:var(--s10) 0}
+  }
+  @media(max-width:600px){
+    .nav-links{display:none}
+    .nav-links.open{display:flex;position:absolute;top:64px;right:var(--s3);flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);gap:var(--s2);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+    .burger{display:flex}
+    .proj-grid,.fac-grid,.people-grid{grid-template-columns:1fr}
+    .wrap{padding:0 var(--s3)}
+    .join-box{padding:var(--s6) var(--s4)}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+
+<nav aria-label="Primary">
+  <div class="nav-in">
+    <a href="#top" class="brand"><span class="mark" aria-hidden="true"></span><span id="brandTitle">UTS Human Augmentation Lab</span></a>
+    <button class="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="navlinks">
+      <a href="#focus">Research</a><a href="#projects">Projects</a><a href="#grants">Grants</a>
+      <a href="#themes">Themes</a><a href="#facilities">Facilities</a><a href="#people">People</a><a href="#contact">Contact</a>
+      <a href="#join" class="nav-cta">Join the lab</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="heroHeadline"></h1>
+      <p class="lead" id="heroLead"></p>
+      <div class="hero-actions">
+        <a href="#focus" class="btn btn-primary" id="heroCta1"></a>
+        <a href="#join" class="btn btn-ghost" id="heroCta2"></a>
+      </div>
+    </div>
+        <div class="scope" role="img" aria-label="Live electroencephalography (EEG) waveform from a real recording, with the closed-loop BCI stages">
+      <div class="scope-head">
+        <span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-5 3 10 2-7 1.5 3H21"/></svg>Closed-loop BCI · EEG</span>
+        <span class="chs" aria-hidden="true">
+          <span><i style="background:var(--accent)"></i>Fz</span>
+          <span><i style="background:var(--primary)"></i>Cz</span>
+          <span><i style="background:var(--muted)"></i>Pz</span>
+        </span>
+      </div>
+      <svg id="scopeSvg" viewBox="0 0 520 200" preserveAspectRatio="none" aria-hidden="true">
+        <path id="w1" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <path id="w2" fill="none" stroke="var(--primary)" stroke-width="1.8"/>
+        <path id="w3" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+      </svg>
+      <div class="scope-loop" aria-hidden="true">
+        <span class="node"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7a5 5 0 0 1 0 10M12 7a5 5 0 0 0 0 10M12 7a4 4 0 1 1 8 0M12 17a4 4 0 1 0 8 0M16 5v22M11 12H7M25 12h-4M11 20H8M24 20h-3"/></svg><span>Brain</span></span>
+        <span class="arrow"></span>
+        <span class="node"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="14" height="14" rx="2"/><path d="M14 4v5M18 4v5M14 23v5M18 23v5M4 14h5M4 18h5M23 14h5M23 18h5"/></svg><span>Decode</span></span>
+        <span class="arrow"></span>
+        <span class="node"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="26" height="11" rx="5.5"/><circle cx="11" cy="16.5" r="2.5"/><circle cx="21" cy="16.5" r="2.5"/></svg><span>Adapt</span></span>
+        <span class="arrow"></span>
+        <span class="node"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20a12 12 0 0 1 24 0"/><path d="M4 20v3M28 20v3"/><path d="M9 16l2.5-3 3 6 2.5-5 2 4H23"/></svg><span>Modulate</span></span>
+      </div>
+      <div class="scope-foot" aria-hidden="true"><span>128 Hz</span><span>&#916; &#952; &#945; &#946; &#947;</span><span>1&#8211;40 Hz</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="Lab at a glance">
+  <div class="stats-in" id="statsRow"></div>
+</section>
+
+<section class="sec" id="focus">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Research focus</span><h2 id="focusTitle"></h2><p id="focusIntro"></p></div>
+    <div class="pillars" id="pillars"></div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="themes">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Research themes</span><h2 id="themesTitle"></h2><p id="themesIntro"></p></div>
+    <div class="themes-grid" id="themesGrid"></div>
+  </div>
+</section>
+
+
+<section class="sec sec-alt" id="projects">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Our work</span><h2 id="projTitle"></h2><p id="projIntro"></p></div>
+    <div class="proj-tabs" role="group" aria-label="Filter projects by stage">
+      <button class="proj-tab" data-f="all" aria-pressed="true">All</button>
+      <button class="proj-tab" data-f="ongoing" aria-pressed="false">Ongoing</button>
+      <button class="proj-tab" data-f="done" aria-pressed="false">Completed</button>
+      <button class="proj-tab" data-f="translation" aria-pressed="false">Translation</button>
+    </div>
+    <div class="proj-grid" id="projGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="grants">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Funding</span><h2 id="grantTitle"></h2><p id="grantIntro"></p></div>
+    <div class="grant-list" id="grantList"></div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="facilities">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Infrastructure</span><h2 id="facTitle"></h2><p id="facIntro"></p></div>
+    <div class="fac-grid" id="facGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="people">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">The team</span><h2>People</h2><p>A cross-institutional team across UTS and the University of Sydney.</p></div>
+    <h3 class="sub-h">Chief Investigators</h3>
+    <div class="people-grid" id="ciGrid"></div>
+    <h3 class="sub-h" style="margin-top:var(--s6)">Students</h3>
+    <div class="people-grid" id="studentsGrid"></div>
+    <div class="people-note">
+      <p><strong>Photos coming soon.</strong> Add an official headshot for each member via the <code>photo</code> field in content.json; initials show until then.</p>
+      <a href="#join" class="btn btn-ghost">See open positions</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="partners">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:var(--s4)"><span class="eyebrow">Collaborators</span><h2>Partners &amp; impact</h2></div>
+    <div class="partner-row" id="partnerRow"></div>
+  </div>
+</section>
+
+
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Get in touch</span><h2 id="contactTitle"></h2><p id="contactIntro"></p></div>
+    <div class="contact-grid">
+      <form class="contact-form" id="contactForm">
+        <div><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required></div>
+        <div><label for="cf-email">Your email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="cf-subject">Subject</label><input id="cf-subject" name="subject" type="text"></div>
+        <div><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" required></textarea></div>
+        <button type="submit" class="btn btn-primary">Send message</button>
+        <p class="contact-note" id="cf-note"></p>
+      </form>
+      <aside class="contact-info">
+        <h3 id="ci-lab"></h3>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div id="ci-addr"></div></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><a id="ci-email" href="#"></a></div></div>
+        <div class="contact-map" id="ci-map"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="join">
+  <div class="wrap">
+    <div class="join-box">
+      <h2 id="joinTitle"></h2><p id="joinBody"></p>
+      <a href="#" class="btn btn-primary" id="joinEmail"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <div class="foot-brand"><span class="mark" aria-hidden="true"></span><span id="footName"></span></div>
+        <p id="footBlurb"></p>
+        <p id="footAddress" style="margin-top:8px"></p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="#focus">Research</a></li><li><a href="#projects">Projects</a></li>
+        <li><a href="#themes">Themes</a></li><li><a href="#grants">Grants</a></li><li><a href="#facilities">Facilities</a></li><li><a href="#people">People</a></li><li><a href="#contact">Contact</a></li>
+      </ul></div>
+      <div><h4>Connect</h4><ul id="footLinks"></ul></div>
+    </div>
+    <div class="foot-bottom"><span id="footCopy"></span><span>Non-invasive BCI · sensory augmentation · computational neuroscience</span></div>
+  </div>
+</footer>
+
+<script id="eegData" type="application/json">{"hz": 128, "labels": ["Fz", "Cz", "Pz"], "data": [[-0.066, -0.509, -0.491, -0.247, -0.278, -0.289, -0.2, -0.404, -0.572, -0.384, -0.297, -0.408, -0.333, -0.117, -0.164, -0.5, -0.618, -0.616, -0.8, -0.508, 0.049, -0.299, -0.952, -0.989, -0.884, -0.677, -0.17, 0.049, -0.198, -0.411, -0.254, -0.022, -0.142, -0.255, -0.077, -0.062, -0.109, 0.092, 0.171, 0.167, 0.309, 0.182, -0.029, 0.218, 0.383, 0.138, 0.135, 0.327, 0.213, 0.101, 0.317, 0.471, 0.319, 0.244, 0.371, 0.236, -0.029, 0.114, 0.297, 0.127, 0.035, 0.079, 0.038, 0.099, 0.135, 0.04, 0.241, 0.451, 0.166, -0.045, 0.067, 0.06, 0.102, 0.236, 0.189, 0.243, 0.373, 0.253, 0.146, 0.144, 0.125, 0.132, -0.008, -0.092, 0.164, 0.156, -0.215, -0.203, 0.051, -0.056, -0.39, -0.579, -0.516, -0.466, -0.77, -1.186, -1.2, -1.2, -1.2, -1.2, -1.027, -0.83, -0.815, -0.759, -0.634, -0.691, -0.634, -0.278, -0.152, -0.183, -0.041, -0.072, -0.075, 0.093, -0.17, -0.417, -0.176, -0.112, -0.119, 0.004, -0.096, 0.03, 0.254, -0.067, -0.261, -0.081, -0.089, -0.06, -0.064, -0.421, -0.461, 0.023, 0.201, -0.167, -0.584, -0.75, -0.569, -0.148, 0.101, 0.171, 0.322, 0.221, -0.096, 0.004, 0.242, 0.089, -0.033, 0.205, 0.469, 0.387, 0.108, 0.171, 0.469, 0.452, 0.333, 0.462, 0.531, 0.389, 0.324, 0.343, 0.286, 0.345, 0.485, 0.376, 0.333, 0.464, 0.26, 0.205, 0.608, 0.429, -0.034, 0.243, 0.358, -0.135, -0.113, 0.229, 0.099, 0.064, 0.383, 0.372, 0.103, 0.113, 0.201, 0.113, 0.082, 0.083, 0.003, 0.029, 0.078, 0.016, 0.079, 0.163, 0.04, -0.01, 0.097, 0.061, -0.069, -0.043, 0.12, 0.157, -0.043, -0.14, 0.05, 0.13, -0.005, 0.008, 0.122, 0.058, -0.068, -0.121, -0.089, 0.107, 0.241, 0.004, -0.225, -0.074, 0.132, 0.28, 0.454, 0.332, 0.106, 0.208, 0.207, -0.027, 0.007, 0.061, -0.192, -0.33, -0.096, 0.17, 0.051, -0.347, -0.42, -0.068, 0.198, 0.057, -0.421, -0.744, -0.449, 0.096, 0.34, 0.104, -0.637, -1.048, -0.458, -0.018, -0.306, -0.366, -0.179, -0.032, 0.259, 0.152, -0.328, -0.363, -0.007, 0.305, 0.331, 0.144, 0.038, -0.062, 0.154, 0.655, 0.386, -0.205, -0.094, 0.161, 0.424, 0.581, 0.066, 0.013, 0.703, 0.449, -0.254, 0.023, 0.441, 0.235, -0.036, -0.067, 0.056, 0.117, -0.032, -0.129, -0.089, -0.119, -0.085, 0.019, -0.09, -0.121, 0.122, 0.125, -0.021, 0.088, 0.114, -0.006, 0.027, 0.07, 0.091, 0.078, -0.047, -0.016, 0.074, -0.006, 0.06, 0.155, 0.014, -0.047, -0.036, -0.143, -0.075, 0.157, 0.076, -0.274, -0.259, 0.023, -0.105, -0.191, 0.246, 0.257, -0.207, -0.095, 0.125, -0.258, -0.452, -0.133, 0.09, 0.158, 0.269, 0.304, 0.199, 0.013, -0.152, -0.186, -0.106, -0.099, -0.245, -0.276, -0.088, -0.012, -0.15, -0.305, -0.298, -0.056, 0.126, -0.03, -0.331, -0.608, -0.753, -0.548, -0.114, 0.052, -0.382, -0.926, -0.855, -0.538, -0.361, 0.058, 0.271, -0.087, -0.12, 0.103, -0.043, -0.004, 0.202, 0.119, 0.243, 0.357, -0.025, -0.059, 0.401, 0.388, 0.027, 0.049, 0.347, 0.438, 0.263, 0.171, 0.279, 0.295, 0.196, 0.266, 0.427, 0.377, 0.252, 0.321, 0.351, 0.156, 0.012, -0.018, -0.083, -0.004, 0.188, 0.077, -0.069, 0.207, 0.263, -0.126, -0.005, 0.263, -0.171, -0.285, 0.241, 0.18, -0.12, 0.136, 0.201, -0.081, 0.067, 0.378, 0.187, -0.126, 0.063, 0.399, 0.296, -0.029, -0.104, 0.065, 0.082, -0.14, -0.145, 0.024, 0.067, 0.218, 0.177, -0.291, -0.353, -0.075, -0.091, -0.02, 0.051, -0.148, -0.042, 0.034, -0.395, -0.397, 0.192, 0.381, 0.161, 0.09, 0.173, 0.202, 0.065, -0.079, 0.034, 0.109, -0.158, -0.327, -0.137, 0.016, -0.043, -0.225, -0.3, 0.013, 0.15, -0.297, -0.353, -0.037, -0.426, -0.742, -0.265, -0.113, -0.438, -0.695, -1.014, -0.837, -0.15, -0.061, -0.256, -0.002, 0.173, 0.106, 0.12, 0.11, 0.11, 0.187, 0.125, 0.011, 0.172, 0.296, 0.015, -0.058, 0.297, 0.301, 0.095, 0.211, 0.283, 0.294, 0.379, 0.26, 0.297, 0.48, 0.276, 0.231, 0.424, 0.174, 0.15, 0.517, 0.24, -0.143, 0.113, 0.196, -0.055, -0.077, 0.036, 0.11, 0.053, -0.083, 0.064, 0.193, -0.048, -0.097, 0.036, -0.12, -0.086, 0.133, -0.016, 0.026, 0.309, -0.02, -0.282, 0.169, 0.284, -0.043, -0.062, -0.159, -0.287, 0.037, 0.079, -0.204, -0.065, -0.068, -0.213, 0.187, 0.218, -0.264, -0.11, 0.17, -0.007, -0.102, -0.162, -0.168, -0.034, -0.12, -0.102, 0.059, -0.104, -0.068, 0.283, 0.29, 0.228, 0.334, 0.145, -0.17, -0.121, 0.061, 0.003, -0.064, 0.013, -0.083, -0.247, -0.168, -0.053, -0.017, -0.026, -0.173, -0.263, -0.212, -0.292, -0.576, -0.783, -0.506, 0.003, -0.072, -0.599, -0.917, -0.953, -0.624, -0.055, 0.127, -0.061, -0.101, 0.028, 0.011, -0.131, -0.116, -0.107, -0.209, -0.065, 0.031, -0.187, -0.162, 0.011, 0.067, 0.315, 0.33, 0.013, 0.152, 0.433, 0.291, 0.168, 0.253, 0.393, 0.394, 0.197, 0.326, 0.611, 0.299, -0.062, 0.082, 0.146, 0.015, 0.027, 0.171, 0.29, 0.013, -0.423, -0.235, 0.142, 0.039, 0.046, 0.185, -0.103, -0.185, 0.198, 0.148, -0.21, -0.247, -0.21, -0.117, 0.12, 0.026, -0.302, -0.356, -0.188, -0.009, 0.037, -0.151, -0.271, -0.02, 0.127, -0.256, -0.393, 0.011, -0.105, -0.448, -0.074, 0.055, -0.297, -0.141, -0.168, -0.408, 0.223, 0.411, -0.436, -0.374, 0.231, -0.002, -0.074, 0.301, 0.336, 0.423, 0.62, 0.509, 0.454, 0.503, 0.416, 0.387, 0.308, 0.143, 0.285, 0.465, 0.272, 0.178, 0.336, 0.226, -0.042, 0.055, 0.287, 0.066, -0.248, -0.076, -0.078, -0.446, -0.245, 0.107, -0.098, -0.352, -0.734, -0.993, -0.354, 0.143, -0.003, 0.151, 0.1, -0.245, 0.075, 0.205, -0.233, 0.036, 0.534, 0.2, -0.159, 0.057, 0.271, 0.245, 0.265, 0.332, 0.212, 0.164, 0.398, 0.42, 0.212, 0.261, 0.456, 0.529, 0.325, 0.06, 0.326, 0.588, 0.275, 0.213, 0.345, 0.088, 0.092, 0.383, 0.332, 0.195, 0.217, 0.299, 0.3, 0.149, 0.168, 0.271, 0.048, -0.114, 0.106, 0.252, 0.16, 0.247, 0.489, 0.303, -0.154, -0.068, 0.319, 0.245, 0.013, 0.072, 0.2, 0.309, 0.305, 0.093, 0.139, 0.346, 0.124, 0.043, 0.418, 0.26, -0.274, -0.013, 0.469, 0.17, -0.029, 0.414, 0.373, -0.104, 0.01, 0.305, 0.112, -0.048], [0.003, 0.191, 0.215, 0.13, 0.096, 0.091, 0.059, 0.121, 0.238, 0.217, 0.103, 0.088, 0.134, 0.162, 0.165, 0.128, 0.074, 0.088, 0.159, 0.208, 0.214, 0.207, 0.182, 0.159, 0.147, 0.136, 0.149, 0.178, 0.142, 0.092, 0.102, 0.095, 0.084, 0.152, 0.182, 0.122, 0.102, 0.138, 0.173, 0.193, 0.148, 0.109, 0.159, 0.204, 0.2, 0.193, 0.17, 0.151, 0.158, 0.177, 0.189, 0.177, 0.161, 0.153, 0.14, 0.172, 0.228, 0.219, 0.199, 0.229, 0.215, 0.167, 0.208, 0.282, 0.241, 0.202, 0.271, 0.281, 0.194, 0.193, 0.257, 0.257, 0.201, 0.184, 0.265, 0.318, 0.263, 0.307, 0.408, 0.309, 0.182, 0.226, 0.249, 0.185, 0.154, 0.166, 0.167, 0.082, -0.043, -0.104, -0.242, -0.488, -0.658, -0.839, -1.115, -1.2, -1.2, -1.2, -1.2, -1.2, -1.2, -1.096, -0.953, -0.88, -0.767, -0.613, -0.555, -0.542, -0.429, -0.221, -0.072, -0.102, -0.177, -0.127, -0.109, -0.169, -0.143, -0.112, -0.072, 0.065, 0.017, -0.149, -0.012, 0.172, 0.091, 0.056, 0.133, 0.11, 0.039, -0.001, 0.011, 0.085, 0.103, 0.065, 0.032, -0.032, -0.072, -0.037, 0.037, 0.122, 0.092, -0.001, 0.076, 0.196, 0.174, 0.157, 0.178, 0.161, 0.125, 0.092, 0.137, 0.226, 0.182, 0.108, 0.147, 0.16, 0.118, 0.096, 0.049, 0.055, 0.156, 0.159, 0.033, 0.01, 0.125, 0.182, 0.111, 0.062, 0.122, 0.203, 0.188, 0.066, -0.02, 0.026, 0.024, -0.066, 0.006, 0.187, 0.218, 0.219, 0.303, 0.32, 0.299, 0.271, 0.126, 0.037, 0.103, 0.076, 0.024, 0.145, 0.188, 0.09, 0.116, 0.158, 0.079, 0.093, 0.177, 0.142, 0.082, 0.093, 0.148, 0.216, 0.212, 0.145, 0.132, 0.145, 0.111, 0.071, 0.079, 0.103, 0.096, 0.128, 0.195, 0.139, 0.025, 0.019, 0.035, 0.042, 0.095, 0.127, 0.125, 0.098, 0.032, 0.024, 0.013, -0.128, -0.221, -0.146, -0.055, -0.049, -0.122, -0.176, -0.108, -0.041, -0.071, -0.056, 0.016, 0.019, -0.018, -0.037, -0.034, 0.005, -0.015, -0.14, -0.215, -0.196, -0.22, -0.287, -0.267, -0.19, -0.21, -0.268, -0.205, -0.114, -0.121, -0.146, -0.145, -0.157, -0.177, -0.194, -0.189, -0.14, -0.095, -0.089, -0.077, -0.052, -0.06, -0.077, -0.07, -0.1, -0.159, -0.148, -0.124, -0.125, -0.065, -0.024, -0.11, -0.173, -0.12, -0.06, -0.072, -0.119, -0.127, -0.098, -0.08, -0.05, 0.005, 0.042, 0.041, 0.0, -0.004, 0.093, 0.154, 0.103, 0.102, 0.165, 0.097, -0.046, -0.045, 0.051, 0.064, 0.007, -0.047, -0.021, 0.089, 0.083, -0.051, -0.039, 0.058, 0.01, -0.059, -0.059, -0.064, -0.007, 0.042, -0.062, -0.124, -0.026, -0.014, -0.086, -0.058, -0.056, -0.129, -0.102, -0.074, -0.154, -0.188, -0.143, -0.106, -0.099, -0.129, -0.125, -0.082, -0.118, -0.219, -0.235, -0.111, 0.002, -0.046, -0.096, -0.043, -0.03, -0.04, -0.032, -0.108, -0.178, -0.127, -0.011, 0.065, 0.014, -0.042, 0.018, -0.011, -0.118, -0.039, 0.081, 0.045, 0.018, 0.041, 0.023, 0.045, 0.112, 0.119, 0.123, 0.169, 0.131, -0.004, -0.042, 0.041, 0.033, -0.058, -0.026, 0.043, 0.016, 0.01, 0.026, -0.008, 0.006, 0.02, -0.041, -0.044, 0.02, 0.022, -0.031, -0.064, -0.033, 0.026, 0.01, -0.054, -0.038, 0.04, 0.054, 0.007, -0.012, 0.005, 0.016, 0.0, -0.014, 0.019, 0.071, 0.08, 0.08, 0.117, 0.155, 0.155, 0.141, 0.166, 0.153, 0.021, -0.045, 0.053, 0.096, 0.053, 0.048, 0.02, -0.013, 0.006, -0.007, -0.015, 0.056, 0.091, 0.055, 0.014, -0.033, -0.077, -0.086, -0.038, 0.042, 0.078, 0.061, 0.018, -0.027, -0.018, 0.013, -0.009, -0.046, -0.069, -0.068, -0.039, -0.047, -0.074, -0.038, 0.011, 0.006, -0.001, 0.014, 0.011, -0.002, 0.013, 0.042, 0.071, 0.091, 0.047, -0.017, -0.031, -0.064, -0.091, -0.051, -0.063, -0.095, -0.048, -0.084, -0.188, -0.153, -0.112, -0.172, -0.148, -0.066, -0.094, -0.135, -0.083, -0.032, -0.042, -0.045, 0.002, 0.052, 0.061, 0.019, -0.04, -0.031, 0.015, 0.017, 0.001, -0.042, -0.121, -0.102, -0.019, -0.046, -0.083, 0.004, 0.056, 0.021, 0.029, 0.02, -0.044, -0.032, -0.017, -0.074, -0.059, 0.002, -0.014, -0.055, -0.094, -0.124, -0.117, -0.108, -0.078, -0.075, -0.168, -0.178, -0.106, -0.168, -0.235, -0.174, -0.139, -0.14, -0.151, -0.216, -0.225, -0.166, -0.174, -0.196, -0.183, -0.241, -0.331, -0.327, -0.286, -0.247, -0.154, -0.088, -0.124, -0.17, -0.154, -0.095, -0.028, -0.022, -0.077, -0.09, -0.066, -0.121, -0.212, -0.198, -0.133, -0.129, -0.141, -0.13, -0.122, -0.081, -0.013, -0.014, -0.069, -0.092, -0.096, -0.095, -0.061, -0.041, -0.082, -0.132, -0.126, -0.06, -0.019, -0.057, -0.068, -0.028, -0.057, -0.092, -0.023, 0.035, 0.006, -0.02, -0.008, 0.026, 0.071, 0.095, 0.132, 0.196, 0.173, 0.093, 0.119, 0.152, 0.059, -0.028, -0.02, 0.013, -0.001, -0.09, -0.112, 0.026, 0.106, 0.025, -0.007, 0.073, 0.104, 0.034, -0.026, 0.015, 0.074, 0.055, 0.052, 0.097, 0.104, 0.113, 0.148, 0.162, 0.176, 0.147, 0.096, 0.14, 0.158, 0.102, 0.135, 0.171, 0.131, 0.134, 0.096, -0.008, 0.013, 0.085, 0.05, 0.028, 0.078, 0.077, 0.002, -0.073, -0.083, -0.051, -0.08, -0.156, -0.188, -0.19, -0.178, -0.148, -0.137, -0.111, -0.062, -0.073, -0.099, -0.064, -0.039, -0.082, -0.131, -0.126, -0.119, -0.164, -0.191, -0.189, -0.199, -0.159, -0.091, -0.066, -0.035, -0.04, -0.12, -0.129, -0.076, -0.074, -0.047, 0.018, 0.017, 0.005, 0.032, 0.011, -0.023, 0.029, 0.082, 0.076, 0.12, 0.196, 0.173, 0.104, 0.099, 0.092, 0.019, -0.048, -0.023, 0.038, 0.022, -0.058, -0.087, -0.022, 0.041, -0.013, -0.074, 0.02, 0.099, 0.015, -0.053, -0.012, 0.015, -0.029, -0.055, -0.003, 0.02, 0.011, 0.089, 0.13, 0.06, 0.068, 0.094, 0.017, 0.0, 0.032, 0.015, 0.046, 0.067, 0.018, 0.05, 0.107, 0.07, 0.026, 0.039, 0.129, 0.19, 0.041, -0.085, 0.042, 0.135, 0.059, 0.027, 0.064, 0.11, 0.178, 0.219, 0.205, 0.189, 0.208, 0.234, 0.213, 0.175, 0.18, 0.216, 0.206, 0.12, 0.089, 0.189, 0.24, 0.207, 0.215, 0.191, 0.134, 0.159, 0.168, 0.148, 0.172, 0.131, 0.051, 0.08, 0.108, 0.105, 0.183, 0.256, 0.201, 0.107, 0.09, 0.112, 0.061, 0.019, 0.088, 0.144, 0.127, 0.18, 0.237, 0.211, 0.191, 0.199, 0.178, 0.225, 0.145], [0.006, 0.159, 0.142, 0.066, 0.074, 0.098, 0.082, 0.13, 0.228, 0.236, 0.142, 0.09, 0.12, 0.17, 0.166, 0.093, 0.008, 0.013, 0.091, 0.16, 0.214, 0.24, 0.185, 0.137, 0.139, 0.114, 0.106, 0.139, 0.106, 0.063, 0.069, 0.038, 0.009, 0.077, 0.134, 0.114, 0.093, 0.12, 0.172, 0.19, 0.14, 0.112, 0.151, 0.186, 0.19, 0.181, 0.149, 0.129, 0.151, 0.193, 0.203, 0.185, 0.181, 0.184, 0.176, 0.214, 0.271, 0.268, 0.231, 0.196, 0.15, 0.118, 0.15, 0.22, 0.229, 0.214, 0.285, 0.318, 0.208, 0.158, 0.223, 0.229, 0.163, 0.123, 0.147, 0.199, 0.211, 0.246, 0.316, 0.266, 0.148, 0.131, 0.127, 0.065, 0.034, 0.046, 0.044, -0.005, -0.065, -0.097, -0.207, -0.419, -0.621, -0.869, -1.185, -1.2, -1.2, -1.2, -1.2, -1.2, -1.2, -1.116, -0.943, -0.864, -0.769, -0.65, -0.639, -0.664, -0.555, -0.333, -0.177, -0.19, -0.231, -0.152, -0.082, -0.09, -0.083, -0.092, -0.062, 0.045, -0.023, -0.173, -0.057, 0.102, 0.053, 0.042, 0.114, 0.109, 0.068, 0.024, 0.014, 0.106, 0.145, 0.064, 0.011, -0.0, -0.022, -0.002, 0.072, 0.132, 0.09, 0.024, 0.084, 0.156, 0.106, 0.059, 0.078, 0.07, 0.02, 0.024, 0.138, 0.234, 0.208, 0.191, 0.243, 0.252, 0.21, 0.158, 0.124, 0.168, 0.217, 0.155, 0.056, 0.052, 0.164, 0.272, 0.23, 0.132, 0.168, 0.267, 0.234, 0.082, 0.004, 0.038, 0.018, -0.039, 0.039, 0.168, 0.2, 0.216, 0.258, 0.267, 0.25, 0.183, 0.055, -0.004, 0.011, -0.036, -0.061, 0.042, 0.078, -0.01, -0.0, 0.074, 0.055, 0.065, 0.127, 0.08, -0.013, -0.008, 0.059, 0.106, 0.081, 0.033, 0.041, 0.038, -0.023, -0.037, 0.005, -0.003, -0.024, 0.041, 0.104, 0.071, 0.029, 0.025, 0.004, 0.003, 0.057, 0.122, 0.149, 0.098, 0.034, 0.043, 0.028, -0.075, -0.132, -0.087, -0.04, -0.064, -0.123, -0.124, -0.053, 0.003, -0.007, -0.017, 0.031, 0.073, 0.053, 0.048, 0.091, 0.1, 0.034, -0.056, -0.104, -0.104, -0.125, -0.165, -0.126, -0.044, -0.056, -0.112, -0.083, -0.009, 0.019, 0.023, 0.033, 0.049, 0.061, 0.05, 0.022, 0.013, 0.036, 0.059, 0.062, 0.057, 0.052, 0.053, 0.045, 0.011, -0.004, 0.007, -0.032, -0.071, -0.022, 0.011, -0.044, -0.089, -0.068, -0.01, 0.006, -0.068, -0.126, -0.104, -0.077, -0.052, -0.011, 0.004, -0.002, -0.016, -0.018, 0.041, 0.077, 0.019, 0.013, 0.089, 0.041, -0.088, -0.067, 0.035, 0.045, 0.017, 0.006, 0.029, 0.095, 0.067, -0.059, -0.07, -0.016, -0.057, -0.096, -0.081, -0.071, -0.013, 0.033, -0.04, -0.074, 0.024, 0.038, -0.045, -0.033, -0.029, -0.11, -0.108, -0.076, -0.118, -0.104, -0.042, -0.031, -0.051, -0.075, -0.053, -0.023, -0.1, -0.202, -0.201, -0.119, -0.044, -0.075, -0.14, -0.122, -0.102, -0.108, -0.09, -0.131, -0.201, -0.154, -0.029, 0.033, -0.004, -0.049, -0.046, -0.071, -0.106, -0.047, 0.043, 0.047, 0.001, -0.038, -0.061, -0.057, -0.048, -0.06, -0.035, 0.032, 0.036, -0.034, -0.041, 0.026, 0.003, -0.1, -0.094, -0.01, -0.005, -0.032, -0.021, -0.006, 0.011, 0.012, -0.026, -0.054, -0.051, -0.064, -0.101, -0.128, -0.128, -0.126, -0.145, -0.173, -0.134, -0.02, 0.036, -0.012, -0.037, -0.01, -0.017, -0.044, -0.037, -0.018, -0.002, 0.013, 0.016, 0.056, 0.136, 0.167, 0.181, 0.226, 0.179, 0.044, 0.019, 0.089, 0.08, 0.011, -0.012, -0.015, -0.023, -0.003, 0.024, 0.057, 0.122, 0.135, 0.058, -0.012, -0.045, -0.086, -0.092, -0.043, -0.013, -0.016, 0.003, 0.043, 0.07, 0.07, 0.072, 0.089, 0.046, -0.037, -0.031, -0.016, -0.093, -0.105, -0.017, 0.015, -0.001, 0.007, 0.021, 0.027, 0.031, 0.026, 0.002, 0.005, 0.044, 0.011, -0.047, -0.023, -0.026, -0.051, -0.0, 0.018, 0.019, 0.058, -0.02, -0.125, -0.075, -0.057, -0.096, -0.021, 0.03, -0.052, -0.095, -0.046, -0.007, -0.022, -0.03, 0.026, 0.075, 0.048, 0.003, -0.008, 0.006, 0.02, 0.019, 0.003, -0.033, -0.082, -0.082, -0.037, -0.044, -0.054, 0.029, 0.068, 0.011, 0.018, 0.038, -0.001, 0.014, 0.016, -0.051, -0.03, 0.032, 0.015, -0.034, -0.087, -0.094, -0.053, -0.055, -0.035, -0.003, -0.078, -0.094, 0.005, -0.014, -0.101, -0.089, -0.079, -0.119, -0.136, -0.113, -0.065, -0.037, -0.05, -0.053, -0.058, -0.112, -0.172, -0.173, -0.154, -0.157, -0.132, -0.1, -0.132, -0.149, -0.087, -0.007, 0.07, 0.108, 0.076, 0.062, 0.046, -0.049, -0.115, -0.1, -0.092, -0.082, -0.065, -0.057, -0.006, 0.081, 0.138, 0.145, 0.101, 0.046, 0.023, 0.012, 0.009, 0.008, -0.034, -0.099, -0.116, -0.046, 0.022, -0.015, -0.054, -0.017, -0.041, -0.105, -0.068, -0.014, -0.04, -0.066, -0.052, -0.017, -0.003, -0.036, -0.042, 0.013, 0.013, -0.029, 0.012, 0.061, -0.002, -0.097, -0.107, -0.06, -0.083, -0.186, -0.197, -0.088, -0.036, -0.077, -0.082, -0.006, 0.044, -0.007, -0.055, -0.013, 0.019, -0.008, -0.013, -0.011, -0.039, -0.038, -0.021, -0.021, 0.003, 0.016, -0.003, 0.039, 0.086, 0.074, 0.094, 0.108, 0.064, 0.043, -0.001, -0.073, -0.018, 0.073, 0.033, 0.003, 0.064, 0.07, 0.02, 0.022, 0.044, 0.021, -0.042, -0.115, -0.162, -0.163, -0.149, -0.14, -0.115, -0.075, -0.045, -0.015, 0.023, 0.057, 0.057, -0.005, -0.074, -0.069, -0.066, -0.118, -0.126, -0.123, -0.162, -0.12, -0.036, -0.028, -0.014, -0.01, -0.081, -0.095, -0.038, -0.024, 0.002, 0.053, 0.033, -0.01, -0.007, -0.014, -0.02, 0.033, 0.066, 0.052, 0.083, 0.127, 0.098, 0.057, 0.062, 0.052, -0.02, -0.086, -0.055, 0.032, 0.049, -0.008, -0.031, 0.013, 0.045, 0.005, -0.002, 0.106, 0.16, 0.052, -0.043, -0.019, 0.016, -0.01, -0.033, -0.005, 0.013, 0.012, 0.059, 0.078, 0.033, 0.045, 0.073, 0.042, 0.03, 0.009, -0.014, 0.051, 0.074, 0.008, 0.028, 0.092, 0.094, 0.068, 0.04, 0.094, 0.169, 0.06, -0.053, 0.034, 0.105, 0.059, 0.035, 0.056, 0.086, 0.146, 0.218, 0.181, 0.055, 0.051, 0.143, 0.128, 0.088, 0.121, 0.139, 0.102, 0.026, -0.019, 0.056, 0.136, 0.134, 0.138, 0.148, 0.138, 0.148, 0.125, 0.093, 0.092, 0.056, 0.019, 0.041, 0.045, 0.059, 0.128, 0.193, 0.199, 0.167, 0.166, 0.202, 0.168, 0.118, 0.141, 0.151, 0.132, 0.191, 0.249, 0.25, 0.244, 0.247, 0.24, 0.28, 0.167]]}</script>
+<script>
+const FALLBACK = {
+  "site": {
+    "title": "UTS Human Augmentation Lab",
+    "fullName": "Human Augmentation Lab",
+    "institution": "University of Technology Sydney",
+    "location": "UTS Tech Lab",
+    "address": "UTS Tech Lab, 32/34 Lord St, Botany NSW 2019",
+    "email": "avinash.singh@uts.edu.au",
+    "links": {
+      "scholar": {
+        "url": "https://scholar.google.com/citations?user=TySBNG8AAAAJ&hl",
+        "enabled": true
+      },
+      "linkedin": {
+        "url": "https://linkedin.com/in/avinashks",
+        "enabled": true
+      },
+      "github": {
+        "url": "https://github.com/thinknew",
+        "enabled": true
+      },
+      "profile": {
+        "url": "https://profiles.uts.edu.au/Avinash.Singh",
+        "enabled": true
+      }
+    }
+  },
+  "hero": {
+    "kicker": "",
+    "headline": "Brain, technology and augmentation.",
+    "lead": "We study how the brain senses, decides and acts — then turn that understanding into adaptive neurotechnology people can actually use.",
+    "primaryCta": "Explore our research",
+    "secondaryCta": "Work with us"
+  },
+  "stats": [
+    {
+      "n": "8",
+      "k": "Chief Investigators"
+    },
+    {
+      "n": "6",
+      "k": "Competitive grants"
+    },
+    {
+      "n": "1000+",
+      "k": "People reached"
+    },
+    {
+      "n": "3",
+      "k": "Policy & ethics bodies"
+    }
+  ],
+  "focus": {
+    "title": "Three key research directions",
+    "intro": "Our work closes the loop between the brain and technology.",
+    "pillars": [
+      {
+        "key": "decode",
+        "label": "Decode & adapt",
+        "accent": "#2547E8",
+        "body": "Understanding natural cognition of perception, cognitive states, spatial navigation and learning, and developing brain-computer interfaces.",
+        "items": [
+          "Passive brain-computer interface",
+          "Neuroadaptive systems",
+          "Computational models"
+        ]
+      },
+      {
+        "key": "augment",
+        "label": "Augment cognition",
+        "accent": "#00B39F",
+        "body": "Closing the loop to enhance performance and decision-making, and to support conditions such as cognitive decline.",
+        "items": [
+          "Cognitive augmentation",
+          "Human–agent teaming",
+          "Neuroadaptive gaming"
+        ]
+      },
+      {
+        "key": "extend",
+        "label": "Extend the senses",
+        "accent": "#7B4DFF",
+        "body": "Giving the brain new ways to perceive and act through spatial sound, additional sensory input and biohybrid neural interfaces.",
+        "items": [
+          "Sensory augmentation",
+          "Spatial computing & MR",
+          "Biohybrid interfaces"
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "title": "Projects & translation",
+    "intro": "From closed-loop BCI in the lab to devices in people's hands.",
+    "items": [
+      {
+        "title": "MINDTAP",
+        "status": "translation",
+        "accent": "#7B4DFF",
+        "thumb": "BCI · Vision Pro",
+        "desc": "A wearable BCI device that lets people with motor impairment control Apple Vision Pro, including spatial typing.",
+        "tags": [
+          "Extend",
+          "Apple",
+          "Spatial BCI"
+        ]
+      },
+      {
+        "title": "Sensory Augmentation for Mobility",
+        "status": "ongoing",
+        "accent": "#0F766E",
+        "thumb": "Spatial sound",
+        "desc": "Multimodal auditory sensory augmentation (MASA-DEC) for blind and low-vision mobility: smart glasses with machine vision render the environment as non-verbal spatial sound, with gesture control and EEG/fMRI evaluation of workload and spatial learning.",
+        "tags": [
+          "Extend",
+          "Sensory",
+          "Spatial audio",
+          "NHMRC"
+        ]
+      },
+      {
+        "title": "Accessible Navigation",
+        "status": "ongoing",
+        "accent": "#00B39F",
+        "thumb": "Spatial sound",
+        "desc": "Auditory and neural interfaces that turn spatial sound into guidance for blind and low-vision navigation.",
+        "tags": [
+          "Extend",
+          "Sensory",
+          "EEG"
+        ]
+      },
+      {
+        "title": "Dream Machine",
+        "status": "ongoing",
+        "accent": "#2547E8",
+        "thumb": "Neural decode",
+        "desc": "Decoding and reconstructing visual imagery from brain signals.",
+        "tags": [
+          "Decode",
+          "fMRI",
+          "Generative"
+        ]
+      },
+      {
+        "title": "Autism Screening",
+        "status": "ongoing",
+        "accent": "#2547E8",
+        "thumb": "Gamified task",
+        "desc": "Automated screening of autism spectrum disorder through a gamified cognitive task. CHI 2026.",
+        "tags": [
+          "Decode",
+          "Cognition",
+          "Screening"
+        ]
+      },
+      {
+        "title": "Neurodata Protection",
+        "status": "ongoing",
+        "accent": "#7B4DFF",
+        "thumb": "Policy & law",
+        "desc": "A soft-law framework for protecting sensitive neural data in Australia, with UNICEF and policy bodies.",
+        "tags": [
+          "Policy",
+          "Ethics",
+          "Neurodata"
+        ]
+      },
+      {
+        "title": "Human–Agent Teaming",
+        "status": "ongoing",
+        "accent": "#00B39F",
+        "thumb": "Human-AI",
+        "desc": "How humans and AI agents align and collaborate under shared cognitive load.",
+        "tags": [
+          "Augment",
+          "Human-AI",
+          "Teaming"
+        ]
+      },
+      {
+        "title": "Mixed Reality Cognition",
+        "status": "done",
+        "accent": "#7B4DFF",
+        "thumb": "MR + EEG",
+        "desc": "32-channel EEG in mixed reality with hand tracking to study spatial cognition.",
+        "tags": [
+          "Extend",
+          "MR",
+          "Spatial"
+        ]
+      }
+    ]
+  },
+  "grants": {
+    "title": "Grants & support",
+    "intro": "Competitive national and university funding supporting the lab's research.",
+    "items": [
+      {
+        "agency": "Australian Research Council",
+        "scheme": "",
+        "title": "Extra Robotic Limb and Eye to Augment Human Capability Beyond Natural Limit",
+        "year": "2026",
+        "state": ""
+      },
+      {
+        "agency": "Australian Research Council",
+        "scheme": "",
+        "title": "Neuro-AI for Personalised Image Generation",
+        "year": "2025",
+        "state": ""
+      },
+      {
+        "agency": "UTS ECR Research Capabilities Development Initiative",
+        "scheme": "",
+        "title": "Ethics, Excellence, and Innovation: Pathways to Leadership in Brain-Computer Interface Research",
+        "year": "2024",
+        "state": ""
+      },
+      {
+        "agency": "UTS Collaboration",
+        "scheme": "",
+        "title": "Who uses your personal data and how? Building public awareness of data broking with direct implications for privacy by design and law reform",
+        "year": "2024",
+        "state": ""
+      },
+      {
+        "agency": "UTS BlueSky",
+        "scheme": "",
+        "title": "Improving Interpersonal Engagement in Psychological Therapy with Accessible Real-time Cognitive Conflict Monitoring",
+        "year": "2023",
+        "state": ""
+      },
+      {
+        "agency": "National Health and Medical Research Council",
+        "scheme": "",
+        "title": "Fluent Mobility for the Blind Individual Using Multimodal Auditory Sensory Augmentation",
+        "year": "2023",
+        "state": ""
+      }
+    ]
+  },
+  "facilities": {
+    "title": "Facilities",
+    "intro": "A cross-institutional research capability at UTS Tech Lab for mobile brain–body imaging, spatial computing and neurotechnology prototyping.",
+    "items": [
+      {
+        "name": "Motion Capture System",
+        "desc": "Full-body optical mocap for movement, gait and mobile brain–body imaging (MoBI) studies.",
+        "image": "",
+        "shows": "OptiTrack optical motion capture"
+      },
+      {
+        "name": "Multiple EEG Systems",
+        "desc": "Several EEG platforms, including systems well suited to MoBI research in natural, moving conditions.",
+        "image": "",
+        "shows": "ANT Neuro EEG"
+      },
+      {
+        "name": "High-Performance Computing",
+        "desc": "On-hand compute for large-scale neural data analysis and model training.",
+        "image": ""
+      },
+      {
+        "name": "Spatial Computing",
+        "desc": "A range of AR/VR/MR headsets, including 8x Apple Vision Pro, for immersive and spatial computing research.",
+        "image": "",
+        "shows": "Apple Vision Pro"
+      },
+      {
+        "name": "TMS",
+        "desc": "Closed-loop EEG-transcranial magnetic stimulation for probing and modulating brain function.",
+        "image": "",
+        "shows": "TMS system"
+      },
+      {
+        "name": "fMRI Access",
+        "desc": "External access to functional MRI for high-resolution imaging studies.",
+        "image": "",
+        "shows": "Westmead fMRI facility"
+      },
+      {
+        "name": "Neuromorphic Chips",
+        "desc": "Brain-inspired computing hardware for efficient, low-power neural processing.",
+        "image": ""
+      },
+      {
+        "name": "Prototyping",
+        "desc": "Hardware and device prototyping to move from concept to working neurotech.",
+        "image": ""
+      }
+    ]
+  },
+  "partners": [
+    "UTS",
+    "University of Sydney",
+    "Thales Australia",
+    "Google",
+    "IEEE Brain",
+    "UNICEF",
+    "Positive Prime",
+    "Defence Innovation Network",
+    "Centre for Neurotechnology & Law (ANZ)"
+  ],
+  "academics": [
+    {
+      "name": "Dr Avinash Singh",
+      "role": "Director",
+      "focus": "BCI · neuroadaptive systems · human augmentation",
+      "type": "Lead"
+    },
+    {
+      "name": "Academic Member",
+      "role": "Senior Researcher",
+      "focus": "Computational neuroscience",
+      "type": "Staff"
+    },
+    {
+      "name": "Academic Member",
+      "role": "Researcher",
+      "focus": "Sensor augmentation",
+      "type": "Staff"
+    },
+    {
+      "name": "Academic Member",
+      "role": "Researcher",
+      "focus": "Mixed reality & spatial cognition",
+      "type": "Staff"
+    }
+  ],
+  "students": [
+    {
+      "name": "Antonio Perez",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Yangyulin Ai",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Quang Nhan Duong",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Shreelekha B Sangapur",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Arnab Halder",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Atakan Turk",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Shurui Zhu",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Yu Zhang",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Yihao Dong",
+      "role": "PhD Candidate",
+      "focus": "",
+      "type": "Student",
+      "photo": ""
+    },
+    {
+      "name": "Open Position",
+      "role": "Fully-funded PhD",
+      "focus": "Apply now — BCI & AI-driven neuroscience",
+      "type": "Open",
+      "photo": ""
+    }
+  ],
+  "join": {
+    "title": "Build the future of human augmentation with us.",
+    "body": "We support fully-funded PhD positions and welcome research collaborators, clinical partners and industry engagement in non-invasive BCI."
+  },
+  "chiefInvestigators": [
+    {
+      "name": "Dr Avinash Singh",
+      "role": "Director · Chief Investigator",
+      "focus": "BCI · neuroadaptive systems · human augmentation",
+      "type": "CI",
+      "photo": "people/avinash-singh.png"
+    },
+    {
+      "name": "Dr Howe Zhu",
+      "role": "Co-Director · Chief Investigator",
+      "focus": "Wearable neurotech · sensory augmentation",
+      "type": "CI",
+      "photo": "people/howe-zhu.png"
+    },
+    {
+      "name": "A/Prof Craig Jin",
+      "role": "Chief Investigator",
+      "focus": "Spatial audio · auditory neuroscience (USyd)",
+      "type": "CI",
+      "photo": "people/craig-jin.png"
+    },
+    {
+      "name": "Dr Vincent Nguyen",
+      "role": "Chief Investigator",
+      "focus": "Neurotechnology · signal processing",
+      "type": "CI",
+      "photo": "people/vincent-nguyen.png"
+    },
+    {
+      "name": "Prof Chin-Teng Lin",
+      "role": "Chief Investigator",
+      "focus": "Brain–computer interface · computational intelligence",
+      "type": "CI",
+      "photo": "people/chin-teng-lin.png"
+    },
+    {
+      "name": "Prof David Alais",
+      "role": "Chief Investigator",
+      "focus": "Perception · multisensory integration (USyd)",
+      "type": "CI",
+      "photo": ""
+    },
+    {
+      "name": "Dr Anusha Withana",
+      "role": "Chief Investigator",
+      "focus": "Human–computer interaction · wearables (USyd)",
+      "type": "CI",
+      "photo": ""
+    },
+    {
+      "name": "A/Prof Thomas Carlson",
+      "role": "Chief Investigator",
+      "focus": "Cognitive neuroscience · neural decoding (USyd)",
+      "type": "CI",
+      "photo": ""
+    }
+  ],
+  "themes": {
+    "title": "Research themes",
+    "intro": "The questions that cut across our projects.",
+    "items": [
+      {
+        "name": "Embodied XR Interaction",
+        "desc": "Interaction techniques for virtual and augmented reality that account for body movement, posture, spatial context and task demands — including retargeting, body-anchored interfaces and performance-aware interaction design."
+      },
+      {
+        "name": "Haptics & Multisensory Feedback",
+        "desc": "Self-haptics, wearable feedback and multisensory cues to support learning, confidence and task performance in immersive and non-immersive systems."
+      },
+      {
+        "name": "Assistive & Accessible Augmentation",
+        "desc": "Augmentation technologies that support diverse abilities, with a focus on blindness and low vision, mobility and accessibility-first interaction design, evaluated with stakeholders in realistic contexts."
+      },
+      {
+        "name": "Sensing & Human-State Modelling",
+        "desc": "Sensing pipelines — motion, gaze, biosignals and contextual sensing — integrated to support adaptive and responsive interaction."
+      },
+      {
+        "name": "Human–AI Collaboration",
+        "desc": "How AI systems can augment human capability while remaining transparent, verifiable and accountable, focusing on uncertainty communication, human control and trust calibration."
+      },
+      {
+        "name": "Responsible Augmentation",
+        "desc": "The ethical, social and safety implications of augmentation — privacy, labour impacts and misuse — translated into design guidance."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact us",
+    "intro": "Questions, collaborations, student enquiries — send us a message.",
+    "email": "avinash.singh@uts.edu.au",
+    "formspreeId": "",
+    "labName": "UTS Tech Lab",
+    "address": "UTS Tech Lab, 32/34 Lord St, Botany NSW 2019",
+    "mapQuery": "UTS Tech Lab, 32-34 Lord St, Botany NSW 2019"
+  }
+};
+async function loadContent(){
+  try{const r=await fetch('content.json',{cache:'no-store'});if(!r.ok)throw 0;return await r.json();}
+  catch(e){return FALLBACK;}
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function initials(n){const p=n.trim().split(/\s+/).filter(w=>!/^(dr|prof|a\/prof|mr|ms|mrs|assoc)\.?$/i.test(w));return((p[0]?p[0][0]:'')+(p[1]?p[1][0]:'')).toUpperCase();}
+
+/* real EEG hero waveform */
+(function(){
+  const eeg=JSON.parse(document.getElementById('eegData').textContent);
+  const ch=eeg.data,N=ch[0].length,W=520,mid=100,amp=38,offs=[-40,0,40],win=260;
+  const paths=[w1,w2,w3];let start=0;
+  function frame(s){for(let c=0;c<3;c++){let d="M0,"+(mid+offs[c]);for(let i=0;i<win;i++){const x=(i/win)*W,v=ch[c][(s+i)%N];d+=" L"+x.toFixed(1)+","+(mid+offs[c]+v*amp).toFixed(1);}paths[c].setAttribute('d',d);}}
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){frame(0);}
+  else{(function loop(){frame(start);start=(start+1)%N;requestAnimationFrame(loop);})();}
+})();
+
+const facIcons={
+ "Motion Capture System":'<circle cx="16" cy="8" r="3.5"/><path d="M16 12v8M10 16h12M10 24l6-4M22 24l-6-4"/>',
+ "Multiple EEG Systems":'<path d="M3 16h4l3-8 5 15 4-11 2 4h6"/>',
+ "High-Performance Computing":'<rect x="5" y="5" width="22" height="9" rx="1.5"/><rect x="5" y="18" width="22" height="9" rx="1.5"/><circle cx="10" cy="9.5" r="1.2"/><circle cx="10" cy="22.5" r="1.2"/>',
+ "Spatial Computing":'<rect x="3" y="10" width="26" height="12" rx="6"/><circle cx="11" cy="16" r="3"/><circle cx="21" cy="16" r="3"/>',
+ "TMS":'<path d="M16 3v10"/><circle cx="16" cy="19" r="6"/><path d="M16 25v4"/>',
+ "fMRI Access":'<path d="M8 16a8 8 0 0 1 16 0 8 8 0 0 1-16 0z"/><path d="M12 16c0-3 2-5 4-5s4 2 4 5-2 5-4 5"/>',
+ "Neuromorphic Chips":'<rect x="8" y="8" width="16" height="16" rx="2"/><path d="M13 3v5M19 3v5M13 24v5M19 24v5M3 13h5M3 19h5M24 13h5M24 19h5"/>',
+ "Prototyping":'<path d="M5 23l9-9 4 4-9 9H5v-4z"/><path d="M18 10l4-4 4 4-4 4z"/>'
+};
+function facIcon(n){const p=facIcons[n]||'<circle cx="16" cy="16" r="9"/>';return '<svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
+const statusMap={ongoing:{label:"Ongoing"},done:{label:"Completed"},translation:{label:"Translation"}};
+
+function personCard(p){
+  const inner = p.photo ? '<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'">' : '<span class="init" aria-hidden="true">'+(p.type==='Open'?'+':esc(initials(p.name)))+'</span>';
+  return '<div class="person"><div class="avatar">'+inner+'</div><h3>'+esc(p.name)+'</h3><div class="p-role">'+esc(p.role)+'</div><div class="p-focus">'+esc(p.focus)+'</div></div>';
+}
+
+loadContent().then(C=>{
+  const s=C.site;
+  const brand=s.title||s.fullName;
+  brandTitle.textContent=brand; document.title=brand;
+  footName.textContent=s.fullName;
+  footBlurb.textContent='Non-invasive brain–computer interface, sensory augmentation and computational neuroscience at '+s.location+', Sydney.';
+  footAddress.textContent=s.address||'';
+  footCopy.textContent='© '+(new Date().getFullYear())+' '+s.fullName+' · '+s.institution;
+  footLinks.innerHTML='<li><a href="mailto:'+esc(s.email)+'">Email</a></li>'+Object.entries(s.links||{}).map(([k,v])=>{
+    const url=(v&&typeof v==='object')?v.url:v, en=(v&&typeof v==='object')?v.enabled!==false:true;
+    if(!en||!url)return '';return '<li><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(k[0].toUpperCase()+k.slice(1))+'</a></li>';}).join('');
+
+  heroHeadline.textContent=C.hero.headline;
+  heroLead.textContent=C.hero.lead;
+  heroCta1.textContent=C.hero.primaryCta; heroCta2.textContent=C.hero.secondaryCta;
+
+  statsRow.innerHTML=C.stats.map(x=>'<div class="stat"><div class="n">'+esc(x.n)+'</div><div class="k">'+esc(x.k)+'</div></div>').join('');
+
+  focusTitle.textContent=C.focus.title; focusIntro.textContent=C.focus.intro;
+  pillars.innerHTML=C.focus.pillars.map(p=>'<div class="pillar"><div class="bar" style="background:'+esc(p.accent||'var(--accent)')+'"></div><h3>'+esc(p.label)+'</h3><p>'+esc(p.body)+'</p><ul>'+p.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></div>').join('');
+
+  projTitle.textContent=C.projects.title; projIntro.textContent=C.projects.intro;
+  function renderProjects(f){
+    projGrid.innerHTML=C.projects.items.filter(p=>f==='all'||p.status===f).map(p=>{
+      const st=statusMap[p.status]||{label:p.status};
+      return '<div class="card"><div class="thumb" style="background:'+esc(p.accent||'var(--accent)')+'"></div><div class="body"><span class="status"><i style="background:'+esc(p.accent||'var(--accent)')+'"></i>'+esc(st.label)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p><div class="meta">'+(p.tags||[]).map(t=>'<span class="chip">'+esc(t)+'</span>').join('')+'</div></div></div>';
+    }).join('');
+  }
+  renderProjects('all');
+  document.querySelectorAll('.proj-tab').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.proj-tab').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');renderProjects(b.dataset.f);
+  }));
+
+  grantTitle.textContent=C.grants.title; grantIntro.textContent=C.grants.intro;
+  grantList.innerHTML=C.grants.items.map(g=>{
+    return '<div class="grant"><div class="agency">'+esc(g.agency)+'</div><div class="title">'+esc(g.title)+'</div><div class="yr">'+esc(g.year||'')+'</div></div>';
+  }).join('');
+
+  facTitle.textContent=C.facilities.title; facIntro.textContent=C.facilities.intro;
+  facGrid.innerHTML=C.facilities.items.map(f=>{
+    const head = f.image ? '<img class="fac-img" src="'+esc(f.image)+'" alt="'+esc(f.name)+(f.shows?' — '+esc(f.shows):'')+'">' : facIcon(f.name);
+    return '<div class="fac">'+head+'<h3>'+esc(f.name)+'</h3><p>'+esc(f.desc)+'</p></div>';
+  }).join('');
+
+  const cis=C.chiefInvestigators||[], studs=C.students||[];
+  ciGrid.innerHTML=cis.map(personCard).join('');
+  studentsGrid.innerHTML=studs.map(personCard).join('');
+
+  partnerRow.innerHTML=C.partners.map(x=>'<span class="partner">'+esc(x)+'</span>').join('');
+
+  joinTitle.textContent=C.join.title; joinBody.textContent=C.join.body;
+  joinEmail.textContent=s.email; joinEmail.href='mailto:'+s.email;
+
+  // THEMES
+  if(C.themes){ themesTitle.textContent=C.themes.title; themesIntro.textContent=C.themes.intro;
+    themesGrid.innerHTML=C.themes.items.map(t=>'<div class="theme-card"><h3>'+esc(t.name)+'</h3><p>'+esc(t.desc)+'</p></div>').join(''); }
+
+  // CONTACT
+  if(C.contact){ const ct=C.contact;
+    contactTitle.textContent=ct.title; contactIntro.textContent=ct.intro;
+    document.getElementById('ci-lab').textContent=ct.labName||'';
+    document.getElementById('ci-addr').textContent=ct.address||'';
+    const ce=document.getElementById('ci-email'); ce.textContent=ct.email; ce.href='mailto:'+ct.email;
+    if(ct.mapQuery){ document.getElementById('ci-map').innerHTML='<iframe loading="lazy" title="Map" src="https://www.google.com/maps?q='+encodeURIComponent(ct.mapQuery)+'&output=embed"></iframe>'; }
+    const form=document.getElementById('contactForm'), note=document.getElementById('cf-note');
+    if(ct.formspreeId){
+      note.textContent='Your message is sent to the lab directly.';
+      form.addEventListener('submit',async e=>{e.preventDefault();note.textContent='Sending…';
+        try{const r=await fetch('https://formspree.io/f/'+ct.formspreeId,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
+          if(r.ok){form.reset();note.textContent='Thanks — your message has been sent.';}else{throw 0;}}
+        catch(_){note.textContent='Could not send. Please email '+ct.email+' directly.';}});
+    } else {
+      note.textContent='This opens your email app with the message ready to send.';
+      form.addEventListener('submit',e=>{e.preventDefault();
+        const n=form.name.value,em=form.email.value,su=form.subject.value||('Enquiry from '+n),ms=form.message.value;
+        const body=encodeURIComponent(ms+'\n\n— '+n+' ('+em+')');
+        window.location.href='mailto:'+ct.email+'?subject='+encodeURIComponent(su)+'&body='+body;});
+    }
+  }
+});
+
+/* mobile menu */
+(function(){const b=document.querySelector('.burger'),l=document.getElementById('navlinks');
+b.addEventListener('click',()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o);});})();
+</script>
+</body>
+</html>

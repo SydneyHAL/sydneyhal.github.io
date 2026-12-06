@@ -334,70 +334,120 @@
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Yangyulin Ai",
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Quang Nhan Duong",
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Shreelekha B Sangapur",
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Arnab Halder",
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Atakan Turk",
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Shurui Zhu",
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Yu Zhang",
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Yihao Dong",
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Open Position",
       "role": "Fully-funded PhD",
       "focus": "Apply now — BCI & AI-driven neuroscience",
       "type": "Open",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     }
   ],
   "join": {
@@ -410,56 +460,96 @@
       "role": "Director · Chief Investigator",
       "focus": "BCI · neuroadaptive systems · human augmentation",
       "type": "CI",
-      "photo": "people/avinash-singh.png"
+      "photo": "people/avinash-singh.png",
+      "links": {
+        "homepage": "https://profiles.uts.edu.au/Avinash.Singh",
+        "linkedin": "https://linkedin.com/in/avinashks",
+        "scholar": "https://scholar.google.com/citations?user=TySBNG8AAAAJ&hl"
+      }
     },
     {
       "name": "Dr Howe Zhu",
       "role": "Co-Director · Chief Investigator",
       "focus": "Wearable neurotech · sensory augmentation",
       "type": "CI",
-      "photo": "people/howe-zhu.png"
+      "photo": "people/howe-zhu.png",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "A/Prof Craig Jin",
       "role": "Chief Investigator",
       "focus": "Spatial audio · auditory neuroscience (USyd)",
       "type": "CI",
-      "photo": "people/craig-jin.png"
+      "photo": "people/craig-jin.png",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Dr Vincent Nguyen",
       "role": "Chief Investigator",
       "focus": "Neurotechnology · signal processing",
       "type": "CI",
-      "photo": "people/vincent-nguyen.png"
+      "photo": "people/vincent-nguyen.png",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Prof Chin-Teng Lin",
       "role": "Chief Investigator",
       "focus": "Brain–computer interface · computational intelligence",
       "type": "CI",
-      "photo": "people/chin-teng-lin.png"
+      "photo": "people/chin-teng-lin.png",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Prof David Alais",
       "role": "Chief Investigator",
       "focus": "Perception · multisensory integration (USyd)",
       "type": "CI",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Dr Anusha Withana",
       "role": "Chief Investigator",
       "focus": "Human–computer interaction · wearables (USyd)",
       "type": "CI",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "A/Prof Thomas Carlson",
       "role": "Chief Investigator",
       "focus": "Cognitive neuroscience · neural decoding (USyd)",
       "type": "CI",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     }
   ],
   "themes": {

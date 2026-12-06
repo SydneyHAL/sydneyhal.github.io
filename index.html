@@ -214,6 +214,12 @@
   .contact-map iframe{display:block;width:100%;height:200px;border:0;filter:saturate(.9)}
   @media(max-width:900px){.themes-grid{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr;gap:var(--s4)}}
 
+
+  .person .p-links{display:flex;gap:10px;margin-top:var(--s2)}
+  .person .p-links a{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--muted);transition:color .15s,border-color .15s}
+  .person .p-links a:hover{color:var(--accent);border-color:var(--accent);text-decoration:none}
+  .person .p-links svg{width:16px;height:16px}
+
   /* ===== RESPONSIVE ===== */
   @media(max-width:900px){
     .hero-grid{grid-template-columns:1fr;gap:var(--s5)}
@@ -751,70 +757,120 @@ const FALLBACK = {
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Yangyulin Ai",
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Quang Nhan Duong",
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Shreelekha B Sangapur",
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Arnab Halder",
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Atakan Turk",
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Shurui Zhu",
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Yu Zhang",
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Yihao Dong",
       "role": "PhD Candidate",
       "focus": "",
       "type": "Student",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Open Position",
       "role": "Fully-funded PhD",
       "focus": "Apply now — BCI & AI-driven neuroscience",
       "type": "Open",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     }
   ],
   "join": {
@@ -827,56 +883,96 @@ const FALLBACK = {
       "role": "Director · Chief Investigator",
       "focus": "BCI · neuroadaptive systems · human augmentation",
       "type": "CI",
-      "photo": "people/avinash-singh.png"
+      "photo": "people/avinash-singh.png",
+      "links": {
+        "homepage": "https://profiles.uts.edu.au/Avinash.Singh",
+        "linkedin": "https://linkedin.com/in/avinashks",
+        "scholar": "https://scholar.google.com/citations?user=TySBNG8AAAAJ&hl"
+      }
     },
     {
       "name": "Dr Howe Zhu",
       "role": "Co-Director · Chief Investigator",
       "focus": "Wearable neurotech · sensory augmentation",
       "type": "CI",
-      "photo": "people/howe-zhu.png"
+      "photo": "people/howe-zhu.png",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "A/Prof Craig Jin",
       "role": "Chief Investigator",
       "focus": "Spatial audio · auditory neuroscience (USyd)",
       "type": "CI",
-      "photo": "people/craig-jin.png"
+      "photo": "people/craig-jin.png",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Dr Vincent Nguyen",
       "role": "Chief Investigator",
       "focus": "Neurotechnology · signal processing",
       "type": "CI",
-      "photo": "people/vincent-nguyen.png"
+      "photo": "people/vincent-nguyen.png",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Prof Chin-Teng Lin",
       "role": "Chief Investigator",
       "focus": "Brain–computer interface · computational intelligence",
       "type": "CI",
-      "photo": "people/chin-teng-lin.png"
+      "photo": "people/chin-teng-lin.png",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Prof David Alais",
       "role": "Chief Investigator",
       "focus": "Perception · multisensory integration (USyd)",
       "type": "CI",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "Dr Anusha Withana",
       "role": "Chief Investigator",
       "focus": "Human–computer interaction · wearables (USyd)",
       "type": "CI",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     },
     {
       "name": "A/Prof Thomas Carlson",
       "role": "Chief Investigator",
       "focus": "Cognitive neuroscience · neural decoding (USyd)",
       "type": "CI",
-      "photo": ""
+      "photo": "",
+      "links": {
+        "homepage": "",
+        "linkedin": "",
+        "scholar": ""
+      }
     }
   ],
   "themes": {
@@ -949,9 +1045,21 @@ const facIcons={
 function facIcon(n){const p=facIcons[n]||'<circle cx="16" cy="16" r="9"/>';return '<svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
 const statusMap={ongoing:{label:"Ongoing"},done:{label:"Completed"},translation:{label:"Translation"}};
 
+var personIcons={
+  homepage:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
+  linkedin:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.1c0-1.22-.02-2.8-1.9-2.8-1.9 0-2.2 1.35-2.2 2.72V21h-4z"/></svg>',
+  scholar:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L1 8l11 6 9-4.9V16h2V8z"/><path d="M5 13.2V17c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.8l-7 3.8z"/></svg>'
+};
+function personLinks(p){
+  var L=p.links||{}; var labels={homepage:'Homepage',linkedin:'LinkedIn',scholar:'Google Scholar'};
+  var out=['homepage','linkedin','scholar'].filter(function(k){return L[k];}).map(function(k){
+    return '<a href="'+esc(L[k])+'" target="_blank" rel="noopener" aria-label="'+esc(p.name)+' — '+labels[k]+'" title="'+labels[k]+'">'+personIcons[k]+'</a>';
+  }).join('');
+  return out?'<div class="p-links">'+out+'</div>':'';
+}
 function personCard(p){
   const inner = p.photo ? '<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'">' : '<span class="init" aria-hidden="true">'+(p.type==='Open'?'+':esc(initials(p.name)))+'</span>';
-  return '<div class="person"><div class="avatar">'+inner+'</div><h3>'+esc(p.name)+'</h3><div class="p-role">'+esc(p.role)+'</div><div class="p-focus">'+esc(p.focus)+'</div></div>';
+  return '<div class="person"><div class="avatar">'+inner+'</div><h3>'+esc(p.name)+'</h3><div class="p-role">'+esc(p.role)+'</div><div class="p-focus">'+esc(p.focus)+'</div>'+personLinks(p)+'</div>';
 }
 
 loadContent().then(C=>{
